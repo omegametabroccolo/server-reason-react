@@ -479,52 +479,52 @@ end = struct
   (** Provide bindings to Js regex expression *)
 
   (* The RegExp object *)
-  type t = Quickjs.RegExp.t
+  type t = unit
 
   (* The result of a executing a RegExp on a string. *)
-  type result = Quickjs.RegExp.result
+  type result = unit
 
   (* Maps with nullable since Melange does too: https://melange.re/v3.0.0/api/re/melange/Js/Re/index.html#val-captures *)
   let captures : result -> string nullable array =
    fun result ->
-    Quickjs.RegExp.captures result
+    failwith "qjs"
     |> Stdlib.Array.map (fun x -> Nullable.return x)
 
-  let index : result -> int = Quickjs.RegExp.index
-  let input : result -> string = Quickjs.RegExp.input
-  let source : t -> string = Quickjs.RegExp.source
+  let index : result -> int = failwith "qjs"
+  let input : result -> string = failwith "qjs"
+  let source : t -> string = failwith "qjs"
 
   let fromString : string -> t =
    fun str ->
-    match Quickjs.RegExp.compile str ~flags:"" with
+    match failwith "qjs" with
     | Ok regex -> regex
     | Error (_, msg) -> raise (Invalid_argument msg)
 
   let fromStringWithFlags : string -> flags:string -> t =
    fun str ~flags ->
-    match Quickjs.RegExp.compile str ~flags with
+    match failwith "qjs" with
     | Ok regex -> regex
     | Error (_, msg) -> raise (Invalid_argument msg)
 
-  let flags : t -> string = fun regexp -> Quickjs.RegExp.flags regexp
-  let global : t -> bool = fun regexp -> Quickjs.RegExp.global regexp
-  let ignoreCase : t -> bool = fun regexp -> Quickjs.RegExp.ignorecase regexp
-  let multiline : t -> bool = fun regexp -> Quickjs.RegExp.multiline regexp
-  let sticky : t -> bool = fun regexp -> Quickjs.RegExp.sticky regexp
-  let unicode : t -> bool = fun regexp -> Quickjs.RegExp.unicode regexp
-  let lastIndex : t -> int = fun regex -> Quickjs.RegExp.lastIndex regex
+  let flags : t -> string = fun regexp -> failwith "qjs"
+  let global : t -> bool = fun regexp -> failwith "qjs"
+  let ignoreCase : t -> bool = fun regexp -> failwith "qjs"
+  let multiline : t -> bool = fun regexp -> failwith "qjs"
+  let sticky : t -> bool = fun regexp -> failwith "qjs"
+  let unicode : t -> bool = fun regexp -> failwith "qjs"
+  let lastIndex : t -> int = fun regex -> failwith "qjs"
 
   let setLastIndex : t -> int -> unit =
-   fun regex index -> Quickjs.RegExp.setLastIndex regex index
+   fun regex index -> failwith "qjs"
 
   let exec : str:string -> t -> result option =
    fun ~str rex ->
-    match Quickjs.RegExp.exec rex str with
+    match failwith "qjs" with
     | result -> Some result
     | exception _ -> None
 
   let test_ : t -> string -> bool =
-   fun regexp str -> Quickjs.RegExp.test regexp str
+   fun regexp str -> failwith "qjs"
 
   let test : str:string -> t -> bool = fun ~str regex -> test_ regex str
 end
